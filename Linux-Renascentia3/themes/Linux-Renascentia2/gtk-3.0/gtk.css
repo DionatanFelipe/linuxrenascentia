@@ -28,7 +28,7 @@
 @define-color border_subtle           rgba(181,138,75,0.12);
 @define-color hover_color             rgba(255,255,255,0.04);
 @define-color selection_color         rgba(43,120,108,0.35);
-@define-color selection_focus_color  rgba(197,122,45,0.55);
+@define-color selection_focus_color   rgba(104,124,114,0.55); /*  a cor de destaque no clique ou muscia reproduzndo */
 
 /* --- Estados ---------------------------------------------- */
 @define-color error_color             #e05a5a;
@@ -562,7 +562,7 @@ row:active {
 
 popover modelbutton:checked,
 popover row:checked {
-    background-color: rgba(205,127,50,0.25) !important; /* cobre translúcido */
+    background-color: @selection_focus_color !important;
 }
 
 /* ============================================================
@@ -600,7 +600,7 @@ popover modelbutton:hover {
 
 /* Active */
 popover modelbutton:active {
-    background-color: rgba(205,127,50,0.22); /* cobre translúcido suave */
+    background-color: @selection_focus_color;
 }
 
 /* Disabled */
@@ -775,7 +775,7 @@ scrollbar slider {
 
 /* Hover sobre o slider */
 scrollbar slider:hover {
-    background-color: rgba(205,127,50,0.45); /* cobre mais suave */
+    background-color: #687C72;
 }
 
 /* Slider ativo */
@@ -892,8 +892,8 @@ spinbutton button {
 /* Hover uniforme para spinbutton e combobox */
 spinbutton button:hover,
 combobox button:hover {
-    background-color: rgba(205,127,50,0.25); /* cobre translúcido */
-    border-color:     @accent_color;          /* borda cobre ao passar o mouse */
+    background-color: @selection_focus_color;
+    border-color: @accent_color;
 }
 
 combobox,
@@ -968,8 +968,8 @@ window.csd:not(.popup):not(.dialog) > .background {
 
 /* Hover/Focus da janela (opcional para efeito sutil) */
 window.csd:not(.popup):not(.dialog):hover {
-    box-shadow: 0 6px 16px rgba(205,127,50,0.25); /* cobre suave ao redor */
-    border-color: rgba(205,127,50,0.9);           /* destaque do cobre vivo */
+    box-shadow: 0 6px 16px rgba(104,124,114,0.20);
+    border-color: @accent_color;
 }
 /* ============================================================
    DIÁLOGOS / MENSAGENS
@@ -1216,7 +1216,7 @@ messagedialog headerbar,
 modal-dialog headerbar {
     background-color: #0a1210 !important;
     color:            #F2F2F2 !important;
-    border-bottom:    2px solid #cd7f32 !important;
+    border-bottom: 2px solid @accent_color !important;
     border-radius:    0px !important;
     border-top:       none !important;
     border-left:      none !important;
@@ -1470,6 +1470,7 @@ filechooser .path-bar button + button::before {
 }
 
 
+
 /* ============================================================
    PANED (SEPARADOR THUNAR)
    ============================================================ */
@@ -1477,44 +1478,40 @@ paned > separator,
 paned separator {
     -gtk-icon-source: none;
     background-color: transparent;
-    border:           none;
-    outline:          none;
-    min-width:        3px;
-    max-width:        3px;
-    margin:           0;
+    border: none;
+    outline: none;
+    min-width: 3px;
+    max-width: 3px;
+    margin: 0;
+
     background-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(181, 138, 75,0.8) 48%,
-        rgba(181, 138, 75,0.6) 55%,
-        rgba(181, 138, 75,1.0) 60%,
-        rgba(181, 138, 75,0.6) 65%,
-        rgba(181, 138, 75,0.15) 90%,
+        rgba(181, 138, 75, 0.8) 48%,
+        rgba(181, 138, 75, 0.6) 55%,
+        rgba(181, 138, 75, 1.0) 60%,
+        rgba(181, 138, 75, 0.6) 65%,
+        rgba(181, 138, 75, 0.15) 90%,
         transparent 100%
     );
 }
 
-/* PANED SEPARADOR - hover sutil com brilho */
+/* Hover - cobre envelhecido iluminado */
 paned separator:hover {
-    -gtk-icon-source: none;
-    background-color: transparent;
-    border:           none;
-    outline:          none;
-    min-width:        3px;
-    max-width:        3px;
-    margin:           0;
     background-image: linear-gradient(
         to bottom,
         transparent 0%,
-        rgba(205,127,50,0.9) 45%,   /* leve aumento na opacidade */
-        rgba(205,127,50,0.75) 55%,  /* central dourada mais intensa */
-        rgba(205,127,50,1.0) 60%,
-        rgba(205,127,50,0.75) 65%,
-        rgba(205,127,50,0.2) 90%,   /* sutil halo suave */
+        rgba(181, 138, 75, 0.9) 45%,
+        rgba(181, 138, 75, 0.75) 55%,
+        rgba(181, 138, 75, 1.0) 60%,
+        rgba(181, 138, 75, 0.75) 65%,
+        rgba(181, 138, 75, 0.2) 90%,
         transparent 100%
     );
-    box-shadow: 0 0 6px rgba(205,127,50,0.15); /* brilho discreto ao redor */
+
+    box-shadow: 0 0 6px rgba(181, 138, 75, 0.15);
 }
+
 
 /* paned separator:hover {
     background-image: linear-gradient(
