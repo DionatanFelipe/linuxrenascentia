@@ -104,7 +104,7 @@ https://addons.mozilla.org/firefox/addon/linux-renascentia/
 
 ![Preview](captura/3-001.png)
 ![Preview](captura/3-011.png)
-![Preview](captura/3-004.png)
+![Preview](captura/3-0041.png)
 
 
 
